@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .paper-texture {
+    position: relative;
+  }
+  
+  .paper-texture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .wood-bg {
+    background-color: #e5e5e5;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.1' numOctaves='3' result='noise' /%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0.85 0 1 0 0 0.8 0 0 1 0 0.7 0 0 0 0.1 0' in='noise' result='coloredNoise' /%3E%3CfeComposite operator='in' in='coloredNoise' in2='SourceGraphic' result='composite' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' fill='%23d1d5db' filter='url(%23wood)' /%3E%3C/svg%3E");
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
+
+body {
+  background-color: #f3f4f6; /* light gray to let calendar pop */
+}
