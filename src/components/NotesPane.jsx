@@ -23,13 +23,6 @@ export default function NotesPane({ theme, monthKey, placeholder }) {
   return (
     <div className="w-full flex-shrink-0 relative">
       <div className="flex items-center gap-2 mb-2">
-        {/* Aesthetic ruled lines wrapper icon */}
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: theme.primary }}>
-          <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
-          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
-          <path d="M2 2l7.586 7.586"></path>
-          <circle cx="11" cy="11" r="2"></circle>
-        </svg>
         <span className="font-bold text-sm uppercase tracking-widest" style={{ color: theme.primary }}>
           Notes
         </span>

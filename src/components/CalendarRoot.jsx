@@ -42,7 +42,8 @@ export default function CalendarRoot() {
   const handleDateSelection = (dateString, isHolidayMatch) => {
     // 1. Theme overriding layer
     if (isHolidayMatch) {
-      setActiveHoliday(festivals[dateString]);
+      const mmdd = dateString.substring(5); // extracting MM-dd
+      setActiveHoliday(festivals[mmdd]);
     } else {
       setActiveHoliday(null);
     }
@@ -69,17 +70,23 @@ export default function CalendarRoot() {
   // The physics transition for flipping pages like a book roll
   const variants = {
     enter: (direction) => ({
-      rotateY: direction > 0 ? 45 : -45,
+      rotateY: direction > 0 ? 110 : -110,
+      z: 400,
+      scale: 1.1,
       opacity: 0,
       transformOrigin: "left center",
     }),
     center: {
       rotateY: 0,
+      z: 0,
+      scale: 1,
       opacity: 1,
       transformOrigin: "left center",
     },
     exit: (direction) => ({
-      rotateY: direction < 0 ? 45 : -45,
+      rotateY: direction < 0 ? 110 : -110,
+      z: 400,
+      scale: 1.1,
       opacity: 0,
       transformOrigin: "left center",
     })
@@ -120,9 +127,9 @@ export default function CalendarRoot() {
             exit="exit"
             transition={{
               type: "spring",
-              stiffness: 200,
-              damping: 25,
-              mass: 1.2
+              stiffness: 90,
+              damping: 18,
+              mass: 1.1
             }}
             className="flex-1 flex flex-col p-6 sm:p-10 backface-hidden"
           >

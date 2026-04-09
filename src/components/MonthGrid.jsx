@@ -71,8 +71,9 @@ export default function MonthGrid({
       {/* Calendar Grid */}
       <div className="grid grid-cols-7 gap-1 sm:gap-2 flex-1 auto-rows-fr">
         {days.map(day => {
-          const dateString = format(day, 'yyyy-MM-dd');
-          const isFestival = festivals[dateString];
+          const fullDateString = format(day, 'yyyy-MM-dd');
+          const mmddString = format(day, 'MM-dd');
+          const isFestival = festivals[mmddString];
           
           const isCurrentMonth = isSameMonth(day, monthStart);
           const isStart = startDate && isSameDay(day, startDate);
@@ -101,21 +102,20 @@ export default function MonthGrid({
              }
              
              if (isFestival && !isStart && !isEnd && !inRange) {
-               // Subtly highlight festival dates if not selected
-               bgClass = "bg-gray-100/30 ring-1 ring-inset ring-current opacity-70";
+               // Extremely subtle background tint for festival dates, no borders
+               bgClass = "bg-gray-100/10";
              }
           }
 
           return (
             <button
-              key={dateString}
-              onClick={() => isCurrentMonth && handleDateSelection(dateString, !!isFestival)}
+              key={fullDateString}
+              onClick={() => isCurrentMonth && handleDateSelection(fullDateString, !!isFestival)}
               onMouseEnter={() => isCurrentMonth && setHoverDate(day)}
               onMouseLeave={() => isCurrentMonth && setHoverDate(null)}
               disabled={!isCurrentMonth}
               className={`relative flex flex-col items-center justify-center p-2 sm:p-3 transition-all duration-200 cursor-pointer ${bgClass} ${textClass} ${roundClass}`}
               style={{
-                // Inject manual styles so we use the dynamic theme palette smoothly
                 backgroundColor: (isStart || isEnd) ? theme.accent : ((inRange) ? theme.accent : undefined),
                 color: (isStart || isEnd) ? '#ffffff' : undefined,
               }}
@@ -129,11 +129,6 @@ export default function MonthGrid({
                   </span>
                 )}
               </span>
-              
-              {/* If it's a festival, put a subtle glow ring under the number */}
-              {isFestival && isCurrentMonth && (
-                 <div className="absolute inset-2 rounded-full ring-2 ring-current opacity-20 pointer-events-none" style={{ color: theme.accent }} />
-              )}
             </button>
           );
         })}
