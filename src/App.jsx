@@ -3,8 +3,8 @@ import CalendarRoot from './components/CalendarRoot';
 
 function App() {
   return (
-    <div className="min-h-screen bg-neutral-100 flex items-center justify-center p-4 sm:p-8 wood-bg">
-      <div className="w-full max-w-6xl">
+    <div className="min-h-screen bg-neutral-100 flex items-center justify-center p-0 wood-bg border-none m-0">
+      <div className="w-full h-full">
         <CalendarRoot />
       </div>
     </div>

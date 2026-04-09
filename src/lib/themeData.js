@@ -2,18 +2,18 @@
 // Stores all monthly themes and holiday overrides
 
 export const monthThemes = {
-  0:  { name: "January",   query: "frozen mountain peaks winter",    palette: { primary: "#1e3a5f", accent: "#7eb8d4", text: "#f8fafc" } },
-  1:  { name: "February",  query: "cherry blossom misty street",     palette: { primary: "#6d2b3d", accent: "#f2a7bb", text: "#fff1f2" } },
-  2:  { name: "March",     query: "spring crocus fields Ireland",    palette: { primary: "#2d4a1e", accent: "#a8c97f", text: "#f7fee7" } },
-  3:  { name: "April",     query: "tulip fields pink spring",        palette: { primary: "#5c3d6e", accent: "#f7c5d5", text: "#faf5ff" } },
-  4:  { name: "May",       query: "wildflower meadow golden hour",   palette: { primary: "#5a3e1b", accent: "#d4a843", text: "#fefce8" } },
-  5:  { name: "June",      query: "coastal cliffs sunset summer",    palette: { primary: "#1a3a5c", accent: "#f4845f", text: "#f0f9ff" } },
-  6:  { name: "July",      query: "ocean waves night stars camping", palette: { primary: "#0d2137", accent: "#4a9eca", text: "#e0f2fe" } },
-  7:  { name: "August",    query: "sunflower field harvest amber",   palette: { primary: "#4a2c0a", accent: "#e8a020", text: "#fffbeb" } },
-  8:  { name: "September", query: "autumn vineyard foggy morning",   palette: { primary: "#3b2a1a", accent: "#c0622a", text: "#ffedd5" } },
-  9:  { name: "October",   query: "autumn forest orange red canopy", palette: { primary: "#2a1205", accent: "#d4541a", text: "#fff7ed" } },
-  10: { name: "November",  query: "bare trees fog lighthouse grey",  palette: { primary: "#1a2a35", accent: "#5a8a9f", text: "#f8fafc" } },
-  11: { name: "December",  query: "snowfall city night lights",      palette: { primary: "#0a1628", accent: "#c9a84c", text: "#f1f5f9" } },
+  0:  { name: "January",   query: "frozen mountain peaks winter",    palette: { primary: "#1e3a5f", accent: "#7eb8d4", text: "#1e293b" } },
+  1:  { name: "February",  query: "cherry blossom misty street",     palette: { primary: "#6d2b3d", accent: "#f2a7bb", text: "#334155" } },
+  2:  { name: "March",     query: "spring crocus fields Ireland",    palette: { primary: "#2d4a1e", accent: "#a8c97f", text: "#1e293b" } },
+  3:  { name: "April",     query: "tulip fields pink spring",        palette: { primary: "#5c3d6e", accent: "#f7c5d5", text: "#1e293b" } },
+  4:  { name: "May",       query: "wildflower meadow golden hour",   palette: { primary: "#5a3e1b", accent: "#d4a843", text: "#334155" } },
+  5:  { name: "June",      query: "coastal cliffs sunset summer",    palette: { primary: "#1a3a5c", accent: "#f4845f", text: "#1e293b" } },
+  6:  { name: "July",      query: "ocean waves night stars camping", palette: { primary: "#0d2137", accent: "#4a9eca", text: "#1e293b" } },
+  7:  { name: "August",    query: "sunflower field harvest amber",   palette: { primary: "#4a2c0a", accent: "#e8a020", text: "#334155" } },
+  8:  { name: "September", query: "autumn vineyard foggy morning",   palette: { primary: "#3b2a1a", accent: "#c0622a", text: "#1e293b" } },
+  9:  { name: "October",   query: "autumn forest orange red canopy", palette: { primary: "#2a1205", accent: "#d4541a", text: "#1e293b" } },
+  10: { name: "November",  query: "bare trees fog lighthouse grey",  palette: { primary: "#1a2a35", accent: "#5a8a9f", text: "#334155" } },
+  11: { name: "December",  query: "snowfall city night lights",      palette: { primary: "#0a1628", accent: "#c9a84c", text: "#1e293b" } },
 };
 
 // Hardcoded explicit dates. For a real app, logic would calculate lunar holidays yearly.

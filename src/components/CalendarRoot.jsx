@@ -5,7 +5,6 @@ import { monthThemes, festivals } from '../lib/themeData';
 import HeroImage from './HeroImage';
 import MonthGrid from './MonthGrid';
 import NotesPane from './NotesPane';
-import SpiralBinding from './SpiralBinding';
 import ParticleEffect from './ParticleEffect';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -67,31 +66,28 @@ export default function CalendarRoot() {
     }
   };
 
-  // The physics transition for flipping pages
+  // The physics transition for flipping pages like a book roll
   const variants = {
     enter: (direction) => ({
-      rotateY: direction > 0 ? 15 : -15,
+      rotateY: direction > 0 ? 45 : -45,
       opacity: 0,
-      scale: 0.95,
-      z: -100
+      transformOrigin: "left center",
     }),
     center: {
       rotateY: 0,
       opacity: 1,
-      scale: 1,
-      z: 0,
+      transformOrigin: "left center",
     },
     exit: (direction) => ({
-      rotateY: direction < 0 ? 15 : -15,
+      rotateY: direction < 0 ? 45 : -45,
       opacity: 0,
-      scale: 0.95,
-      z: -100
+      transformOrigin: "left center",
     })
   };
 
   return (
     <div 
-      className="relative w-full max-w-5xl mx-auto rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden paper-texture perspective-1000 transition-colors duration-700 ease-in-out"
+      className="relative w-full h-[100dvh] flex flex-col md:flex-row overflow-hidden paper-texture perspective-1000 transition-colors duration-700 ease-in-out"
       style={{ backgroundColor: theme.bg || '#ffffff', color: theme.text || '#1f2937' }}
     >
       {/* Particle effect dynamically mounts when activeHoliday is set */}
@@ -112,13 +108,8 @@ export default function CalendarRoot() {
         </div>
       </div>
 
-      {/* Desktop Spiral Binding */}
-      <div className="hidden md:block z-50">
-        <SpiralBinding count={20} />
-      </div>
-
       {/* RIGHT PANE - Interactive Grid & Notes */}
-      <div className="w-full md:w-[55%] relative flex flex-col z-10 preserve-3d">
+      <div className="w-full h-full md:w-[55%] relative flex flex-col z-10 preserve-3d overflow-y-auto">
         <AnimatePresence custom={direction} mode="popLayout">
           <motion.div
             key={format(currentDate, 'yyyy-MM')}

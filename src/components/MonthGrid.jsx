@@ -121,10 +121,10 @@ export default function MonthGrid({
               }}
               title={isFestival ? isFestival.name : ""}
             >
-              <span className="z-10 relative">
-                {format(day, 'd')}
+              <span className="z-10 relative flex flex-col items-center">
+                <span>{format(day, 'd')}</span>
                 {isFestival && (
-                  <span className="absolute -bottom-4 right-1/2 translate-x-1/2 text-[10px] md:text-sm drop-shadow-md animate-bounce">
+                  <span className="mt-1 text-[12px] md:text-sm drop-shadow-md pb-0 leading-none">
                     {isFestival.icon}
                   </span>
                 )}
